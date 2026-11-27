@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WSA CMS prototype: article fields</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <strong>Edinforma CMS: prototype</strong>
+    <span class="muted">Edit: Dubai Winter Camps 2026</span>
+  </div>
+  <div class="topbar-actions">
+    <button type="button" id="load-old" class="btn-ghost">Load current markup (before)</button>
+    <button type="button" id="load-new" class="btn-ghost">Load fixed markup (after)</button>
+    <button type="button" class="btn-primary" id="save">Save</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="main-col">
+    <div class="field">
+      <label for="title">Headline</label>
+      <input id="title" type="text" maxlength="80" value="Dubai Winter Camps 2026: Something for Every Child This December">
+      <div class="hint-row"><span>Shows as the H1 and the Google title. Google cuts off at about 60.</span><span class="count" id="title-count"></span></div>
+    </div>
+
+    <div class="field">
+      <label for="standfirst">Standfirst <span class="badge">Renamed from Intro paragraph</span></label>
+      <textarea id="standfirst" rows="2" maxlength="140">Aerial silks, coding, patisserie and plenty of multi-activity camps: Dubai's best winter camps for the 2026 school break.</textarea>
+      <div class="hint-row"><span>One sentence. Shows under the headline, on article cards and in Google.</span><span class="count" id="stand-count"></span></div>
+    </div>
+
+    <div class="field">
+      <label for="content">Content</label>
+      <div class="editor-hint">Start with <b>Intro</b>. For section titles pick <b>Crosshead</b> from the style menu. Bold text is not a heading.</div>
+      <div id="warnings" aria-live="polite"></div>
+      <textarea id="content"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="meta">Meta description <span class="muted">(optional)</span></label>
+      <textarea id="meta" rows="2" maxlength="160" placeholder="Leave blank to use the standfirst"></textarea>
+    </div>
+
+    <details class="field html-out" open>
+      <summary>HTML output (what the site receives)</summary>
+      <pre id="html-out"></pre>
+    </details>
+  </section>
+
+  <aside class="side-col">
+    <div class="img-ph"></div>
+    <button type="button" class="btn-outline">Image browser</button>
+    <label class="check"><input type="checkbox" checked> Show image in article</label>
+    <div class="field"><label for="yt">YouTube ID or Vimeo URL</label><input id="yt" type="text"></div>
+    <div class="field"><label for="atype">Article type</label><select id="atype"><option>News</option><option selected>Guide</option></select></div>
+    <div class="field"><label for="cat">Category</label><select id="cat"><option>Best School</option><option>Choosing a School</option><option selected>Parenting</option></select></div>
+    <h3>Editor Tools</h3>
+    <div class="field"><label for="pub">Published date</label><input id="pub" type="date" value="2026-11-27"></div>
+    <label class="check"><input type="checkbox"> Make international</label>
+    <h3>Admin Tools</h3>
+    <label class="check"><input type="checkbox"> Premium content</label>
+
+    <div class="preview">
+      <div class="preview-label">Card preview</div>
+      <div class="card-img"></div>
+      <div class="card-cat" id="card-cat">Parenting</div>
+      <div class="card-title" id="card-title"></div>
+      <div class="card-stand" id="card-stand"></div>
+    </div>
+    <div class="preview">
+      <div class="preview-label">Google preview</div>
+      <div class="serp-url">whichschooladvisor.com › uae › guides</div>
+      <div class="serp-title" id="serp-title"></div>
+      <div class="serp-desc" id="serp-desc"></div>
+    </div>
+  </aside>
+</main>
+<div id="toast" role="status"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
