@@ -78,6 +78,15 @@ function check(editor) {
   });
 
   const first = blocks.find((b) => b.textContent.trim());
+
+  // Intro is only allowed on the opening paragraph.
+  blocks.forEach((el) => {
+    if (el !== first && el.tagName === 'P' && el.classList.contains('intro')) {
+      issues.push({ el, msg: 'Only the first paragraph can be the Intro.', fix: 'Make it a paragraph',
+        run: () => el.classList.remove('intro') });
+    }
+  });
+
   if (first && !(first.tagName === 'P' && first.classList.contains('intro')) && !issues.some((i) => i.el === first)) {
     issues.push({ el: first, msg: 'The article should open with an Intro paragraph.', fix: 'Make it the Intro',
       run: () => { const p = editor.dom.rename(first, 'p'); p.className = 'intro'; } });
